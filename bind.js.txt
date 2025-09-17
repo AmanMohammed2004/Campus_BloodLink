@@ -1,0 +1,8 @@
+Shiny.addCustomMessageHandler("bindDeleteDoctorButtons", function(nsPrefix) {
+  setTimeout(function() {
+    $('.delete-btn').off('click').on('click', function() {
+      const doctorId = $(this).data('id');
+      Shiny.setInputValue(nsPrefix + "delete_doctor", doctorId, {priority: "event"});
+    });
+  }, 100); // slight delay to ensure table is rendered
+});
